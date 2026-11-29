@@ -1,0 +1,337 @@
+```html
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MALLIYAPPU PREMIER LEAGUE - SEASON 06 | Official Tournament Hub</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Oswald', 'sans-serif'],
+          },
+          colors: {
+            stadium: {
+              950: '#0a0f1c',
+              900: '#111827',
+              800: '#1e293b',
+              700: '#334155',
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      background-color: #0a0f1c;
+      color: #f8fafc;
+      font-family: 'Inter', sans-serif;
+      overflow-x: hidden;
+    }
+    .font-broadcast {
+      font-family: 'Oswald', sans-serif;
+      letter-spacing: 0.02em;
+    }
+    .glass-card {
+      background: linear-gradient(145deg, rgba(17, 24, 39, 0.92), rgba(10, 15, 28, 0.96));
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .gold-gradient {
+      background: linear-gradient(135deg, #fbbf24 0%, #d97706 100%);
+    }
+    .emerald-gradient {
+      background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    @keyframes pulseGlow {
+      0%, 100% { box-shadow: 0 0 10px rgba(16, 185, 129, 0.35); }
+      50% { box-shadow: 0 0 20px rgba(16, 185, 129, 0.75); }
+    }
+    .live-badge { animation: pulseGlow 2s infinite; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col bg-stadium-950 text-slate-100 selection:bg-amber-500 selection:text-stadium-950">
+
+  <!-- Toast Notification Container -->
+  <div id="toast-container" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
+
+  <!-- Top Broadcast Header -->
+  <header class="sticky top-0 z-40 bg-stadium-900/95 backdrop-blur-md border-b border-white/10 shadow-xl">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 py-3">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <!-- Brand & Custom SVG Trophy Crest -->
+        <div class="flex items-center gap-3 cursor-pointer" onclick="switchTab('dashboard')">
+          <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-2xl gold-gradient p-0.5 shadow-lg shadow-amber-500/20 flex-shrink-0">
+            <div class="w-full h-full bg-stadium-950 rounded-2xl flex items-center justify-center">
+              <svg class="w-8 h-8" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M18 12H46V24C46 31.732 39.732 38 32 38C24.268 38 18 31.732 18 24V12Z" fill="url(#trophyGrad)" stroke="#FBBF24" stroke-width="2"/>
+                <path d="M18 16H11C11 22 14 26 18 27" stroke="#FBBF24" stroke-width="2.5" stroke-linecap="round"/>
+                <path d="M46 16H53C53 22 50 26 46 27" stroke="#FBBF24" stroke-width="2.5" stroke-linecap="round"/>
+                <path d="M27 38H37L39 48H25L27 38Z" fill="#D97706"/>
+                <rect x="20" y="48" width="24" height="6" rx="2" fill="#FBBF24"/>
+                <circle cx="32" cy="23" r="5" fill="#10B981" stroke="#0A0F1C" stroke-width="1.5"/>
+                <defs>
+                  <linearGradient id="trophyGrad" x1="18" y1="12" x2="46" y2="38" gradientUnits="userSpaceOnUse">
+                    <stop stop-color="#FDE68A"/>
+                    <stop offset="1" stop-color="#D97706"/>
+                  </linearGradient>
+                </defs>
+              </svg>
+            </div>
+          </div>
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider rounded-full bg-emerald-500/20 text-emerald-400 border border-emerald-500/40 live-badge flex items-center gap-1.5">
+                <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-ping"></span> SEASON 06
+              </span>
+              <span id="header-team-count" class="hidden sm:inline text-xs text-slate-400 font-medium">7 Teams • Custom Organizer Edition</span>
+            </div>
+            <h1 class="font-broadcast text-xl sm:text-2xl md:text-3xl font-bold tracking-wide text-white leading-none mt-1">
+              MALLIYAPPU PREMIER LEAGUE <span class="text-amber-400">- SEASON 06</span>
+            </h1>
+          </div>
+        </div>
+
+        <!-- Organizer Controls (Export / Import / Start Fresh) -->
+        <div class="flex items-center gap-1.5 sm:gap-2">
+          <button onclick="exportTournamentJSON()" class="px-2.5 sm:px-3 py-2 rounded-xl bg-stadium-800 hover:bg-stadium-700 text-slate-200 text-xs font-semibold border border-white/10 transition flex items-center gap-1.5" title="Export Backup (.json)">
+            <i class="fa-solid fa-download text-emerald-400"></i>
+            <span class="hidden md:inline">Export</span>
+          </button>
+          <label class="cursor-pointer px-2.5 sm:px-3 py-2 rounded-xl bg-stadium-800 hover:bg-stadium-700 text-slate-200 text-xs font-semibold border border-white/10 transition flex items-center gap-1.5" title="Import Backup (.json)">
+            <i class="fa-solid fa-upload text-sky-400"></i>
+            <span class="hidden md:inline">Import</span>
+            <input type="file" id="import-json-input" accept=".json" onchange="importTournamentJSON(event)" class="hidden" />
+          </label>
+          <button onclick="openResetModal()" class="px-2.5 sm:px-3 py-2 rounded-xl bg-rose-950/60 hover:bg-rose-900/70 text-rose-300 text-xs font-semibold border border-rose-500/30 transition flex items-center gap-1.5" title="Clear / Reset Data">
+            <i class="fa-solid fa-broom"></i>
+            <span class="hidden md:inline">Reset / Clear</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Navigation Tabs -->
+      <nav class="mt-3 flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1" id="main-nav">
+        <button data-tab="dashboard" onclick="switchTab('dashboard')" class="nav-btn active px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition flex items-center gap-2">
+          <i class="fa-solid fa-house"></i> Dashboard
+        </button>
+        <button data-tab="teams" onclick="switchTab('teams')" class="nav-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition flex items-center gap-2">
+          <i class="fa-solid fa-shield-halved text-amber-400"></i> Teams & Squads (<span id="nav-teams-badge">7</span>)
+        </button>
+        <button data-tab="scorer" onclick="switchTab('scorer')" class="nav-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition flex items-center gap-2">
+          <i class="fa-solid fa-calculator text-emerald-400"></i> Live Score Calculator
+        </button>
+        <button data-tab="points" onclick="switchTab('points')" class="nav-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition flex items-center gap-2">
+          <i class="fa-solid fa-table-list text-sky-400"></i> Points Table
+        </button>
+        <button data-tab="matches" onclick="switchTab('matches')" class="nav-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition flex items-center gap-2">
+          <i class="fa-solid fa-calendar-days text-purple-400"></i> Matches & Summary
+        </button>
+        <button data-tab="players" onclick="switchTab('players')" class="nav-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition flex items-center gap-2">
+          <i class="fa-solid fa-ranking-star text-orange-400"></i> Player Summary
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 py-6">
+
+    <!-- ==================== 1. DASHBOARD VIEW ==================== -->
+    <section id="view-dashboard" class="tab-view space-y-6">
+      <div class="relative overflow-hidden rounded-3xl glass-card p-6 sm:p-8 border border-amber-500/20">
+        <div class="absolute -right-16 -top-16 w-64 h-64 bg-amber-500/10 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute -left-16 -bottom-16 w-64 h-64 bg-emerald-500/10 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div class="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+          <div class="space-y-2.5 max-w-2xl">
+            <span class="inline-block px-3 py-1 rounded-full bg-amber-500/15 text-amber-400 text-xs font-bold tracking-wider uppercase border border-amber-500/30">
+              Malliyappu Cricket Ground • Season 06 Official Hub
+            </span>
+            <h2 class="font-broadcast text-3xl sm:text-5xl font-bold text-white leading-tight">
+              CUSTOMIZE ALL 7 TEAMS, PLAYERS & PHOTOS <span class="text-emerald-400">YOUR WAY</span>
+            </h2>
+            <p class="text-slate-300 text-sm sm:text-base">
+              Rename any team, upload your own Team Logos & Player Photos, score matches live ball-by-ball, and track automatic Points Table & Cap Leaders.
+            </p>
+            <div class="pt-2 flex flex-wrap gap-3">
+              <button onclick="switchTab('teams')" class="px-5 py-3 rounded-2xl gold-gradient hover:opacity-95 text-stadium-950 font-bold text-sm shadow-lg shadow-amber-500/20 flex items-center gap-2 transition">
+                <i class="fa-solid fa-pen-to-square"></i> Edit Teams, Logos & Players
+              </button>
+              <button onclick="switchTab('scorer')" class="px-5 py-3 rounded-2xl emerald-gradient hover:opacity-95 text-white font-bold text-sm shadow-lg shadow-emerald-600/25 flex items-center gap-2 transition">
+                <i class="fa-solid fa-play"></i> Open Score Calculator
+              </button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-2 gap-3 min-w-[280px]" id="dashboard-kpis"></div>
+        </div>
+      </div>
+
+      <!-- Standings Preview & Cap Leaders -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <div class="lg:col-span-2 glass-card rounded-3xl p-5">
+          <div class="flex items-center justify-between mb-4">
+            <h3 class="font-broadcast text-2xl font-bold text-white flex items-center gap-2">
+              <i class="fa-solid fa-trophy text-amber-400"></i> LIVE STANDINGS (TOP QUALIFIERS)
+            </h3>
+            <button onclick="switchTab('points')" class="text-xs font-semibold text-emerald-400 hover:underline">Full Table →</button>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="text-[11px] uppercase text-slate-400 border-b border-white/10">
+                  <th class="py-2.5 px-2">Pos</th>
+                  <th class="py-2.5 px-2">Team</th>
+                  <th class="py-2.5 px-2 text-center">M</th>
+                  <th class="py-2.5 px-2 text-center">W</th>
+                  <th class="py-2.5 px-2 text-center">L</th>
+                  <th class="py-2.5 px-2 text-right">NRR</th>
+                  <th class="py-2.5 px-2 text-center">Pts</th>
+                </tr>
+              </thead>
+              <tbody id="dashboard-mini-standings" class="divide-y divide-white/5 text-sm"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="space-y-4">
+          <div id="dashboard-orange-cap" class="glass-card rounded-3xl p-5 border border-orange-500/30"></div>
+          <div id="dashboard-purple-cap" class="glass-card rounded-3xl p-5 border border-purple-500/30"></div>
+        </div>
+      </div>
+
+      <!-- Recent Matches -->
+      <div class="glass-card rounded-3xl p-5">
+        <div class="flex items-center justify-between mb-4">
+          <h3 class="font-broadcast text-2xl font-bold text-white flex items-center gap-2">
+            <i class="fa-solid fa-bolt text-emerald-400"></i> RECENT MATCH SUMMARIES
+          </h3>
+          <button onclick="switchTab('matches')" class="text-xs font-semibold text-amber-400 hover:underline">All Matches →</button>
+        </div>
+        <div id="dashboard-recent-matches" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+      </div>
+    </section>
+
+    <!-- ==================== 2. TEAMS & SQUADS (FULL CUSTOMIZER) ==================== -->
+    <section id="view-teams" class="tab-view hidden space-y-6">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h2 class="font-broadcast text-3xl font-bold text-white">TEAMS & SQUAD MANAGER</h2>
+          <p class="text-xs text-slate-400">Click the <strong class="text-amber-400">Edit (Pencil)</strong> icon on any team to rename & upload a Team Logo, or select a team below to add/edit players & photos.</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <button onclick="openAddTeamModal()" class="px-4 py-2.5 rounded-xl bg-stadium-800 hover:bg-stadium-700 text-amber-400 font-bold text-xs sm:text-sm border border-amber-500/30 flex items-center gap-2">
+            <i class="fa-solid fa-plus"></i> Add Team
+          </button>
+          <button onclick="openBulkPlayerModal()" class="px-4 py-2.5 rounded-xl bg-sky-600/25 hover:bg-sky-600/40 text-sky-300 font-bold text-xs sm:text-sm border border-sky-400/30 flex items-center gap-2">
+            <i class="fa-solid fa-users"></i> Bulk Add Players
+          </button>
+          <button onclick="openAddPlayerModal()" class="px-4 py-2.5 rounded-xl emerald-gradient hover:opacity-95 text-white font-bold text-xs sm:text-sm shadow-lg flex items-center gap-2">
+            <i class="fa-solid fa-user-plus"></i> Add Player + Photo
+          </button>
+        </div>
+      </div>
+
+      <!-- Teams Grid -->
+      <div id="teams-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"></div>
+
+      <!-- Selected Team Squad Detail Panel -->
+      <div id="team-squad-panel" class="glass-card rounded-3xl p-5 sm:p-6 border border-white/15"></div>
+    </section>
+
+    <!-- ==================== 3. LIVE SCORE CALCULATOR ==================== -->
+    <section id="view-scorer" class="tab-view hidden space-y-6">
+      <!-- Match Setup Bar -->
+      <div class="glass-card rounded-3xl p-5 border border-emerald-500/25">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+          <div>
+            <h2 class="font-broadcast text-2xl sm:text-3xl font-bold text-white flex items-center gap-2">
+              <span class="w-3 h-3 rounded-full bg-emerald-400 animate-pulse"></span>
+              LIVE BALL-BY-BALL SCORE CALCULATOR
+            </h2>
+            <p class="text-xs text-slate-400">Uses your customized teams & players automatically</p>
+          </div>
+          <button onclick="toggleMatchSetupPanel()" class="px-3.5 py-2 rounded-xl bg-stadium-800 hover:bg-stadium-700 text-xs font-semibold text-amber-400 border border-amber-500/30">
+            <i class="fa-solid fa-sliders mr-1"></i> Setup New Match
+          </button>
+        </div>
+
+        <!-- Match Setup Form -->
+        <div id="scorer-setup-panel" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-3 pt-3 border-t border-white/10">
+          <div>
+            <label class="block text-[11px] font-semibold text-slate-400 uppercase mb-1">Batting First</label>
+            <select id="setup-bat-team" class="w-full rounded-xl bg-stadium-950 border border-white/15 px-3 py-2.5 text-sm text-white outline-none"></select>
+          </div>
+          <div>
+            <label class="block text-[11px] font-semibold text-slate-400 uppercase mb-1">Bowling First</label>
+            <select id="setup-bowl-team" class="w-full rounded-xl bg-stadium-950 border border-white/15 px-3 py-2.5 text-sm text-white outline-none"></select>
+          </div>
+          <div>
+            <label class="block text-[11px] font-semibold text-slate-400 uppercase mb-1">Toss Info</label>
+            <input type="text" id="setup-toss-info" value="Won toss & elected to bat" class="w-full rounded-xl bg-stadium-950 border border-white/15 px-3 py-2.5 text-sm text-white outline-none" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-semibold text-slate-400 uppercase mb-1">Overs</label>
+            <select id="setup-overs" class="w-full rounded-xl bg-stadium-950 border border-white/15 px-3 py-2.5 text-sm text-white outline-none">
+              <option value="5">5 Overs</option>
+              <option value="6">6 Overs</option>
+              <option value="8" selected>8 Overs</option>
+              <option value="10">10 Overs</option>
+              <option value="12">12 Overs</option>
+              <option value="15">15 Overs</option>
+              <option value="20">20 Overs</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-[11px] font-semibold text-slate-400 uppercase mb-1">Match Title</label>
+            <input type="text" id="setup-match-title" value="League Match" class="w-full rounded-xl bg-stadium-950 border border-white/15 px-3 py-2.5 text-sm text-white outline-none" />
+          </div>
+          <div class="flex items-end">
+            <button onclick="startNewLiveMatch()" class="w-full py-2.5 px-4 rounded-xl emerald-gradient hover:opacity-95 text-white font-bold text-sm shadow-lg transition">
+              Start Live
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Broadcast Scoreboard Banner -->
+      <div class="rounded-3xl bg-gradient-to-r from-stadium-900 via-stadium-800 to-stadium-900 border border-white/15 p-5 sm:p-6 shadow-2xl">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+          <div class="flex items-center gap-4">
+            <div id="live-bat-logo" class="w-16 h-16 sm:w-20 sm:h-20 flex-shrink-0"></div>
+            <div>
+              <div class="flex items-center gap-2 flex-wrap">
+                <span id="live-innings-badge" class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-amber-500/20 text-amber-400 border border-amber-500/30">1ST INNINGS</span>
+                <span id="live-match-label" class="text-xs text-slate-300 font-medium">League Match</span>
+                <span id="live-toss-label" class="text-[11px] text-slate-400 italic"></span>
+              </div>
+              <h3 id="live-bat-name" class="font-broadcast text-3xl sm:text-4xl font-bold text-white tracking-wide mt-0.5">TEAM NAME</h3>
+              <div class="flex items-baseline gap-3 mt-1">
+                <span id="live-score-main" class="font-broadcast text-5xl sm:text-6xl font-bold text-emerald-400 leading-none">0/0</span>
+                <span id="live-overs-main" class="font-broadcast text-2xl sm:text-3xl text-slate-300">(0.0 / 8 Ov)</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 bg-stadium-950/75 p-4 rounded-2xl border border-white/10">
+            <div>
+              <div class="text-[11px] text-slate-400 uppercase font-semibold">Current RR</div>
+              <div id="live-crr" class="font-broadcast text-2xl sm:text-3xl font-bold text-white">0.00</div>
+            </div>
+            <div id="live-target-box" class="hidden">
+             
